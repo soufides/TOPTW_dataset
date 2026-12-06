@@ -1,36 +1,31 @@
-# Solomon-derived TOPTW benchmark instances
+# Shiraz case study data
 
-These 112 model-ready benchmark inputs accompany Table 3 of *Genetic Algorithm and Beam Search Approaches for Multi-Day Tour Planning with Time Windows: Optimizing Meal Deviation and Waiting Time*. The inputs were prepared from the Solomon-derived source files used in the experiments.
+This case study covers a three-day itinerary in Shiraz, Iran. Both files contain the same 235 location IDs, covering 114 points of interest (POIs), 69 restaurants, and 52 candidate hotels.
 
-## Find an instance
+## Files
 
-Open [TOPTW-instance-mapping.xlsx](TOPTW-instance-mapping.xlsx) and filter the **Table 3 ID** or **Original .dat file** column. The workbook lists the original filename, the Solomon source ID, the repository path, and the counts of days, hotel nodes, points of interest (POIs), and restaurants. Repository paths are relative to the repository root.
-
-| Folder | Instances | Table 3 IDs |
-| --- | ---: | --- |
-| [small/](small/) | 27 | `S_c101_1` through `S_r102_27` |
-| [medium/](medium/) | 27 | `M_r102_28` through `M_rc103_54` |
-| [large/2_days/](large/2_days/) | 29 | `L_c101_55` through `L_rc108_83` |
-| [large/3_days/](large/3_days/) | 29 | `L_c101_84` through `L_rc108_112` |
-| [source/](source/) | 29 source files | Solomon-derived inputs used to prepare the benchmark files |
-
-## Naming conventions
-
-Table 3 IDs use `<size>_<Solomon source>_<row number>`. The size prefix is `S` for small, `M` for medium, and `L` for large. The source ID includes the `c`, `r`, or `rc` family. The final number runs from 1 to 112 across Table 3.
-
-The original files keep the names used in the experiments. In the small and medium groups, the final digit gives the number of hotel nodes, and the prefixes `31` and `32` distinguish the three-day configurations. The `31` configuration has 10 POIs and 7 restaurants. The `32` configuration has 12 POIs and 9 restaurants. Large filenames start with `2_` or `3_` for two-day or three-day instances.
-
-| Table 3 ID | Original file |
+| File | Contents |
 | --- | --- |
-| `S_c101_1` | `C1014.dat` |
-| `S_c101_2` | `C1015.dat` |
-| `S_r102_27` | `31-R1024.dat` |
-| `M_r102_28` | `31-R1025.dat` |
-| `L_rc108_83` | `2_rc108.dat` |
-| `L_rc108_112` | `3_rc108.dat` |
+| [Shiraz_POIs.xlsx](Shiraz_POIs.xlsx) | Reference spreadsheet with the name, category, location ID, coordinates, opening and closing times, visit duration, and average rating for each location. Hotel visit durations are blank. |
+| [Shiraz_Comp.dat](Shiraz_Comp.dat) | Model-ready instance prepared for the genetic algorithm. It contains the location sets, personalized scores, visit durations, time windows, and travel-time matrix. |
 
-## Verification against the data files
+The spreadsheet's `label` column identifies the same locations used in the model input. IDs start with `p` for POIs, `r` for restaurants, and `h` for hotels.
 
-The workbook matches each Table 3 entry to a unique file using its size group, Solomon source ID, and the sizes of sets `K` (days), `H` (hotel nodes), `P` (POIs), and `R` (restaurants).
+## Travel times and personalized scores
 
-**Day-count discrepancy.** Table 3 lists three days for `L_rc108_83`. The corresponding archived file, `2_rc108.dat`, defines two days in `K`. The three-day file, `3_rc108.dat`, corresponds to `L_rc108_112`. Both values appear in the workbook so the difference remains visible.
+The case-study method uses Euclidean distances between locations to estimate pairwise travel times. The model input stores the resulting travel-time estimates in minutes in the matrix `Tij`. Use the archived matrix when running the instance.
+
+The personalized score `Pi` is the location's average rating multiplied by the traveler's preference weight for its category. Preference weights are on a scale from 1 to 10. In the archived instance, the multiplier is 5 for urban attractions, natural attractions, and restaurants, and 7 for shopping locations.
+
+## Visit durations
+
+The algorithm input uses the durations in `Vi`, measured in minutes.
+
+| Category | Reference spreadsheet | Model input |
+| --- | ---: | ---: |
+| Restaurants | 60 | 60 |
+| Natural attractions | 120 | 120 |
+| Urban attractions | 120 | 120  |
+| Shopping | 150 | 150 |
+
+The reference spreadsheet lists `p16` (Zinat al-Molk Historical House) as an urban attraction with a 120-minute visit. The archived model input assigns it 150 minutes. Use the durations in the model input to reproduce this instance.
