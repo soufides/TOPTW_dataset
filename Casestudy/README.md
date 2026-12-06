@@ -28,4 +28,4 @@ The algorithm input uses the durations in `Vi`, measured in minutes.
 | Urban attractions | 120 | 120  |
 | Shopping | 150 | 150 |
 
-The reference spreadsheet lists `p16` (Zinat al-Molk Historical House) as an urban attraction with a 120-minute visit. The archived model input assigns it 150 minutes. Use the durations in the model input to reproduce this instance.
+
