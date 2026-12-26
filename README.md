@@ -33,4 +33,4 @@ The original files keep the names used in the experiments. In the small and medi
 
 The workbook matches each Table 3 entry to a unique file using its size group, Solomon source ID, and the sizes of sets `K` (days), `H` (hotel nodes), `P` (POIs), and `R` (restaurants).
 
-**Day-count discrepancy.** Table 3 lists three days for `L_rc108_83`. The corresponding archived file, `2_rc108.dat`, defines two days in `K`. The three-day file, `3_rc108.dat`, corresponds to `L_rc108_112`. Both values appear in the workbook so the difference remains visible.
+
