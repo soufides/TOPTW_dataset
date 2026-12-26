@@ -8,11 +8,11 @@ Open [TOPTW-instance-mapping.xlsx](TOPTW-instance-mapping.xlsx) and filter the *
 
 | Folder | Instances | Table 3 IDs |
 | --- | ---: | --- |
-| [small/](small/) | 27 | `S_c101_1` through `S_r102_27` |
-| [medium/](medium/) | 27 | `M_r102_28` through `M_rc103_54` |
-| [large/2_days/](large/2_days/) | 29 | `L_c101_55` through `L_rc108_83` |
-| [large/3_days/](large/3_days/) | 29 | `L_c101_84` through `L_rc108_112` |
-| [source/](source/) | 29 source files | Solomon-derived inputs used to prepare the benchmark files |
+| [data/small/](small/) | 27 | `S_c101_1` through `S_r102_27` |
+| [data/medium/](medium/) | 27 | `M_r102_28` through `M_rc103_54` |
+| [data/large/2_days/](large/2_days/) | 29 | `L_c101_55` through `L_rc108_83` |
+| [data/large/3_days/](large/3_days/) | 29 | `L_c101_84` through `L_rc108_112` |
+| [data/source/](source/) | 29 source files | Solomon-derived inputs used to prepare the benchmark files |
 
 ## Naming conventions
 
